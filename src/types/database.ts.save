@@ -1,0 +1,196 @@
+port interface ProfileRow {
+  id: string;
+  firebase_uid: string;
+  username: string;
+  email: string | null;
+  avatar_url: string | null;
+  bio: string | null;
+  created_at: string;
+}
+
+export interface ImageRow {
+  id: string;
+  firebase_uid: string;
+  title: string;
+  description: string | null;
+  image_url: string;
+  cloudinary_public_id: string;
+  width: number;
+  height: number;
+  created_at: string;
+}
+
+export interface LikeRow {
+  id: string;
+  image_id: string;
+  firebase_uid: string;
+  created_at: string;
+}
+
+export interface CommentRow {
+  id: string;
+  image_id: string;
+  firebase_uid: string;
+  comment: string;
+  created_at: string;
+}
+
+export interface FavoriteRow {
+  id: string;
+  image_id: string;
+  firebase_uid: string;
+  created_at: string;
+}
+
+export interface GalleryImageRpcRow {
+  id: string;
+  firebase_uid: string;
+  title: string;
+  description: string | null;
+  image_url: string;
+  cloudinary_public_id: string;
+  width: number;
+  height: number;
+  created_at: string;
+  likes_count: number;
+  favorites_count: number;
+  comments_count: number;
+  liked_by_me: boolean;
+  favorited_by_me: boolean;
+  username: string | null;
+  avatar_url: string | null;
+}
+
+interface ProfileTableDef {
+  Row: ProfileRow;
+
+  Insert: {
+    firebase_uid: string;
+    username: string;
+    email?: string | null;
+    avatar_url?: string | null;
+    bio?: string | null;
+    id?: string;
+    created_at?: string;
+  };
+
+  Update: {
+    firebase_uid?: string;
+    username?: string;
+    email?: string | null;
+    avatar_url?: string | null;
+    bio?: string | null;
+    id?: string;
+    created_at?: string;
+  };
+
+  Relationships: [];
+}
+
+interface ImageTableDef {
+  Row: ImageRow;
+
+  Insert: {
+    firebase_uid: string;
+    title: string;
+    image_url: string;
+    cloudinary_public_id: string;
+    width: number;
+    height: number;
+    id?: string;
+    description?: string | null;
+    created_at?: string;
+  };
+
+  Update: {
+    id?: string;
+    firebase_uid?: string;
+    title?: string;
+    description?: string | null;
+    image_url?: string;
+    cloudinary_public_id?: string;
+    width?: number;
+    height?: number;
+    created_at?: string;
+  };
+
+  Relationships: [];
+}
+
+interface LikeTableDef {
+  Row: LikeRow;
+
+  Insert: {
+    image_id: string;
+    firebase_uid: string;
+    id?: string;
+    created_at?: string;
+  };
+
+  Update: {
+    id?: string;
+    image_id?: string;
+    firebase_uid?: string;
+    created_at?: string;
+  };
+
+  Relationships: [];
+}
+
+interface CommentTableDef {
+  Row: CommentRow;
+
+  Insert: {
+    image_id: string;
+    firebase_uid: string;
+    comment: string;
+    id?: string;
+    created_at?: string;
+  };
+
+  Update: {
+    id?: string;
+    image_id?: string;
+    firebase_uid?: string;
+    comment?: string;
+    created_at?: string;
+  };
+
+  Relationships: [];
+}
+
+interface FavoriteTableDef {
+  Row: FavoriteRow;
+
+  Insert: {
+    image_id: string;
+    firebase_uid: string;
+    id?: string;
+    created_at?: string;
+  };
+
+  Update: {
+    id?: string;
+    image_id?: string;
+    firebase_uid?: string;
+    created_at?: string;
+  };
+
+  Relationships: [];
+}
+
+interface GetGalleryImagesFn {
+  Args: {
+    search_query?: string | null;
+    page_limit?: number;
+    page_offset?: number;
+    viewer_uid?: string | null;
+    owner_uid?: string | null;
+  };
+
+  Returns: GalleryImageRpcRow[];
+}
+
+export interface Database {
+  public: {
+    Tables
